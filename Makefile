@@ -25,7 +25,6 @@ down:
 logs:
 	@docker compose logs -f || [ $$? -eq 130 ]
 
-# Forced on the deploy key in the servers authorized_keys.
 deploy:
 	git fetch origin v5
 	git reset --hard origin/v5
