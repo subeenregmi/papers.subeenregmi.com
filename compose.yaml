@@ -3,6 +3,10 @@ services:
     build:
       context: .
       dockerfile: Dockerfile.prod
-    ports:
-      - "8080:8080"
     restart: unless-stopped
+    networks:
+      - papers
+
+networks:
+  papers:
+    external: true
