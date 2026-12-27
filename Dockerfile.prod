@@ -18,3 +18,6 @@ RUN npx quartz build
 FROM caddy:2-alpine
 COPY --from=builder /usr/src/app/public /srv
 COPY Caddyfile /etc/caddy/Caddyfile
+
+RUN adduser -D -u 1234 worker
+USER worker
