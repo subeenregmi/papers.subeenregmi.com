@@ -1,7 +1,7 @@
 # Upstream's Dockerfile runs "quartz build --serve", which injects a
 # hot-reload websocket to localhost:3001 into every page. That is a preview
 # server, so build the site here and serve the output with caddy instead.
-FROM node:22.24.0-slim@sha256:c88745c2d38bc82ba20d2bdfdb18423b1d2b8968dbcfc6dbae140044ed14b31e AS builder
+FROM node:26.15.1-slim@sha256:a74d637856659a6f5bb7e8e815a0c9c0be1901711ae0d0279c1e8a53e8d0c27e AS builder
 
 RUN apt-get update && apt-get install -y git && rm -rf /var/lib/apt/lists/*
 
