@@ -4,6 +4,13 @@ services:
       context: .
       dockerfile: Dockerfile.prod
     restart: unless-stopped
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    mem_limit: 256m
+    pids_limit: 500
     networks:
       - papers
 
